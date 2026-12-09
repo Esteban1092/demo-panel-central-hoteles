@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<title>Demo — Panel Central · Plataforma digital de transporte hotelero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1d26;--ink:#eef6f4;--muted:#a9c0bb;--gold:#c9a86a;--gold2:#e8cf9a;--teal:#2dd4bf;--red:#fb7185;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.13);--line:rgba(255,255,255,.16);--radius:20px}
+*{box-sizing:border-box} body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 15% -5%,rgba(45,212,191,.28),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(201,168,106,.25),transparent 55%),linear-gradient(160deg,#0b1d26,#102e3a 55%,#0a1822);min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{min-height:44px;font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 18px 48px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.top{padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--gold2);font-weight:700}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:6px 0 8px}
+.sub{color:var(--muted);max-width:640px;line-height:1.55;font-size:15px;margin:0}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.09);font-size:12px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.kpi{padding:18px}.kpi small{color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px}.kpi strong{display:block;font-size:30px;margin:8px 0 4px}.kpi p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.list{display:flex;flex-direction:column;gap:12px}
+.hotel{padding:18px;text-align:left;width:100%;color:var(--ink);cursor:pointer}
+.hotel[aria-pressed="true"]{outline:2px solid var(--gold);background:var(--glass2)}
+.hotel h3{margin:0 0 4px;font-size:17px}.hotel p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.pill{display:inline-block;margin-top:10px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.p-act{background:rgba(45,212,191,.18);color:#5eead4}.p-pend{background:rgba(201,168,106,.22);color:var(--gold2)}.p-susp{background:rgba(251,113,133,.18);color:#fda4af}.p-ex{background:rgba(255,255,255,.12);color:#dbeafe}
+.detail{padding:22px}
+.detail-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.detail-head h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;margin:4px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.12);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+.btn:hover{background:rgba(255,255,255,.2)} .btn-gold{background:var(--gold);color:#1a1405;border-color:transparent}.btn-danger{background:rgba(251,113,133,.16);color:#fecdd3}.btn-teal{background:rgba(45,212,191,.18);color:#99f6e4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.stat small{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.stat strong{display:block;font-size:24px;margin:6px 0 2px}.stat span{color:var(--muted);font-size:12px}
+.calc{padding:16px 18px;border-radius:16px;border:1px dashed rgba(201,168,106,.55);background:rgba(201,168,106,.09);line-height:1.6;font-size:14px}.calc b{color:var(--gold2)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+.tab{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.tab.on{background:#fff;color:#0b1d26}
+.panel{display:none}.panel.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}th{color:var(--gold2);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.12)}
+input[type="number"],input[type="search"]{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;color:#fff;padding:8px 10px;width:110px}
+input[type="search"]{width:100%;max-width:320px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:140px;padding:16px 6px 0}.bar{flex:1;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:10px 10px 4px 4px;min-height:18px;position:relative}.bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}.bar label{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted)}
+.note{color:var(--muted);font-size:13px;line-height:1.55}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fff;color:#0b1d26;padding:13px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.alert{padding:16px 18px;margin:16px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:22px 10px;line-height:1.6}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.kpis,.stats{grid-template-columns:1fr}.wrap{padding:14px 12px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass top">
+    <div>
+      <div class="eyebrow">Demo · Panel central · Administración</div>
+      <h1>Plataforma digital de<br>transporte hotelero</h1>
+      <p class="sub">La cabeza de la operación: desde aquí se ve cada hotel con su raíz independiente — sus conductores, coordinadores, reservaciones, reportes y tarifas — y se decide quién entra, quién se suspende y cuánto se cobra por ruta.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+      <span class="badge"><span class="dot"></span> Demo interactiva · Datos de demo</span>
+      <span class="badge">Modelo público: 3% por servicio completado</span>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="glass alert" id="pendingAlert">
+    <div><strong>1 hotel nuevo espera autorización:</strong> <span style="color:var(--muted)">Hotel Cumbre Azul presentó su solicitud. Revisa su ficha y autorízalo o déjalo pendiente.</span></div>
+    <button class="btn btn-gold" onclick="selectHotel('cumbre');document.getElementById('detail').scrollIntoView({behavior:'smooth'})">Revisar solicitud</button>
+  </div>
+
+  <div class="layout">
+    <aside class="list" id="hotelList" aria-label="Hoteles"></aside>
+
+    <main class="glass detail" id="detail">
+      <div class="detail-head">
+        <div>
+          <div class="eyebrow" id="dEyebrow">Hotel piloto</div>
+          <h2 id="dName">Camino Real Polanco</h2>
+          <p class="note" id="dMeta" style="margin:0"></p>
+        </div>
+        <div class="actions" id="dActions"></div>
+      </div>
+
+      <div class="stats" id="dStats"></div>
+      <div class="calc" id="dCalc"></div>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab on" data-tab="resumen">Resumen</button>
+        <button class="tab" data-tab="conductores">Conductores</button>
+        <button class="tab" data-tab="coordinadores">Coordinadores</button>
+        <button class="tab" data-tab="reservaciones">Reservaciones</button>
+        <button class="tab" data-tab="reportes">Reportes</button>
+        <button class="tab" data-tab="tarifas">Tarifas</button>
+      </nav>
+
+      <section class="panel on" id="p-resumen"></section>
+      <section class="panel" id="p-conductores"></section>
+      <section class="panel" id="p-coordinadores"></section>
+      <section class="panel" id="p-reservaciones"></section>
+      <section class="panel" id="p-reportes"></section>
+      <section class="panel" id="p-tarifas"></section>
+    </main>
+  </div>
+
+  <footer>Demo del panel central — Plataforma digital de transporte hotelero. Camino Real Polanco es el hotel del piloto con sus tarifas reales en MXN. Los demás hoteles son ficticios y sus datos son de ejemplo. El ingreso de la plataforma es el 3% por servicio completado, calculado a la vista en cada ficha.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var TARIFAS_CRP=[
+["Auditorio Nacional",300,450],["Antara Polanco",300,450],["Museo de Antropología",300,450],["Castillo de Chapultepec",300,450],["Zona Rosa",300,450],
+["Palacio de Bellas Artes",400,550],["Zócalo",450,700],["Coyoacán Centro / Museo Frida Kahlo",500,750],["Basílica de Guadalupe",500,750],
+["Aeropuerto CDMX T1 y T2",650,1000],["Estadio GNP",650,1000,"Evento: $1,300 / $2,000"],["Estadio Azteca",700,1000],
+["Arena Ciudad de México",550,850,"Evento: $1,100 / $1,700"],["Six Flags",600,950],["Centro Comercial Santa Fe",550,850],
+["Xochimilco Embarcadero Nativitas",1000,1500],["Pirámides de Teotihuacán",2450,3650],["Transfer / Pick up AICM–Hotel",2000,3000],
+["Servicio por tiempo (por hora, mínimo 2 horas)",550,850]
+];
+var TARIFAS_EJ=[["Centro histórico (ejemplo)",250,380],["Aeropuerto (ejemplo)",550,820],["Zona comercial (ejemplo)",280,420],["Museo principal (ejemplo)",300,450],["Servicio por tiempo, por hora (ejemplo)",480,720]];
+
+var HOTELS=[
+{id:"crp",name:"Camino Real Polanco",kind:"Hotel piloto · Tarifas reales",example:false,status:"activo",zone:"Polanco, Ciudad de México",drivers:18,coords:3,services:342,ticket:680,
+ driversList:[["CR-01","Unidad sedán","Disponible"],["CR-02","Unidad SUV","En servicio"],["CR-03","Unidad sedán","Disponible"],["CR-04","Unidad SUV","Disponible"]],
+ coordsList:[["Coordinación turno mañana","07:00 – 15:00"],["Coordinación turno tarde","15:00 – 23:00"],["Coordinación turno noche","23:00 – 07:00"]],
+ reservas:[["Aeropuerto CDMX T1","SUV","Completado"],["Zócalo","Sedán","Completado"],["Pirámides de Teotihuacán","SUV","Programado"],["Museo de Antropología","Sedán","En curso"]],
+ weeks:[64,78,92,108],tarifas:JSON.parse(JSON.stringify(TARIFAS_CRP)),tarifaNota:"Tarifas reales de Camino Real Polanco, en MXN (Sedán / SUV)."},
+{id:"mirador",name:"Hotel Mirador del Valle",kind:"Hotel de ejemplo — datos de ejemplo",example:true,status:"activo",zone:"Zona de ejemplo",drivers:12,coords:2,services:218,ticket:540,
+ driversList:[["MV-01","Unidad sedán (ejemplo)","Disponible"],["MV-02","Unidad SUV (ejemplo)","En servicio"],["MV-03","Unidad sedán (ejemplo)","Disponible"]],
+ coordsList:[["Coordinación mañana (ejemplo)","07:00 – 15:00"],["Coordinación tarde (ejemplo)","15:00 – 23:00"]],
+ reservas:[["Aeropuerto (ejemplo)","SUV","Completado"],["Centro histórico (ejemplo)","Sedán","Programado"]],
+ weeks:[38,47,58,75],tarifas:JSON.parse(JSON.stringify(TARIFAS_EJ)),tarifaNota:"Tarifas de ejemplo, en MXN (Sedán / SUV). No corresponden a un hotel real."},
+{id:"brisa",name:"Hotel Brisa Marina",kind:"Hotel de ejemplo — datos de ejemplo",example:true,status:"suspendido",zone:"Zona de ejemplo",drivers:9,coords:2,services:156,ticket:610,
+ driversList:[["BM-01","Unidad sedán (ejemplo)","Disponible"],["BM-02","Unidad SUV (ejemplo)","Disponible"]],
+ coordsList:[["Coordinación mañana (ejemplo)","07:00 – 15:00"],["Coordinación tarde (ejemplo)","15:00 – 23:00"]],
+ reservas:[["Zona comercial (ejemplo)","Sedán","Completado"],["Aeropuerto (ejemplo)","SUV","Cancelado"]],
+ weeks:[29,36,41,50],tarifas:JSON.parse(JSON.stringify(TARIFAS_EJ)),tarifaNota:"Tarifas de ejemplo, en MXN (Sedán / SUV). No corresponden a un hotel real."},
+{id:"cumbre",name:"Hotel Cumbre Azul",kind:"Hotel de ejemplo — datos de ejemplo",example:true,status:"pendiente",zone:"Zona de ejemplo · Solicitud nueva",drivers:7,coords:2,services:0,ticket:520,
+ driversList:[["CA-01","Unidad sedán (ejemplo)","Por activar al autorizar"]],
+ coordsList:[["Coordinación propuesta (ejemplo)","Por confirmar"]],
+ reservas:[["Sin reservaciones todavía","—","Pendiente de autorización"]],
+ weeks:[0,0,0,0],tarifas:JSON.parse(JSON.stringify(TARIFAS_EJ)),tarifaNota:"Tarifas de ejemplo propuestas en su solicitud, en MXN (Sedán / SUV)."}
+];
+var current="crp";
+function money(n){return "$"+Math.round(n).toLocaleString("es-MX")}
+function hotel(){return HOTELS.find(function(h){return h.id===current})}
+function ingreso(h){return h.services*h.ticket*0.03}
+function statusLabel(s){return s==="activo"?"Activo":s==="suspendido"?"Suspendido":"Pendiente de autorización"}
+function statusClass(s){return s==="activo"?"p-act":s==="suspendido"?"p-susp":"p-pend"}
+
+function renderKPIs(){
+ var act=HOTELS.filter(function(h){return h.status==="activo"});
+ var drv=act.reduce(function(a,h){return a+h.drivers},0), srv=act.reduce(function(a,h){return a+h.services},0), ing=act.reduce(function(a,h){return a+ingreso(h)},0);
+ document.getElementById("kpis").innerHTML=
+  kpi("Hoteles en la red",HOTELS.length,HOTELS.filter(function(h){return h.status==="pendiente"}).length+" pendiente de autorización · "+HOTELS.filter(function(h){return h.status==="suspendido"}).length+" suspendido")+
+  kpi("Conductores activos",drv,"Solo en hoteles con acceso activo")+
+  kpi("Servicios del mes",srv.toLocaleString("es-MX"),"Servicios completados en hoteles activos")+
+  kpi("Ingreso de la plataforma (3%)",money(ing),"3% sobre el total de servicios completados");
+ function kpi(l,v,p){return '<article class="glass kpi"><small>'+l+'</small><strong>'+v+'</strong><p>'+p+'</p></article>'}
+ document.getElementById("pendingAlert").style.display=HOTELS.some(function(h){return h.status==="pendiente"})?"flex":"none";
+}
+function renderList(){
+ document.getElementById("hotelList").innerHTML=HOTELS.map(function(h){
+  return '<button class="glass hotel" aria-pressed="'+(h.id===current)+'" onclick="selectHotel(\''+h.id+'\')"><h3>'+h.name+'</h3><p>'+h.zone+'<br>'+h.drivers+' conductores · '+h.services+' servicios este mes</p><span class="pill '+statusClass(h.status)+'">'+statusLabel(h.status)+'</span>'+(h.example?' <span class="pill p-ex">Hotel de ejemplo — datos de ejemplo</span>':' <span class="pill p-ex">Piloto</span>')+'</button>'
+ }).join("");
+}
+function renderDetail(){
+ var h=hotel();
+ document.getElementById("dEyebrow").textContent=h.example?"Hotel de ejemplo — datos de ejemplo":"Hotel piloto · Tarifas reales";
+ document.getElementById("dName").textContent=h.name;
+ document.getElementById("dMeta").textContent=h.zone+" · Raíz independiente: conductores, coordinadores, reservaciones, reportes y tarifas propios.";
+ var acts="";
+ if(h.status==="pendiente") acts+='<button class="btn btn-gold" onclick="authorize()">Autorizar hotel</button><button class="btn" onclick="toast(\'La solicitud queda pendiente. Puedes autorizarla cuando quieras.\')">Dejar pendiente</button>';
+ if(h.status==="activo") acts+='<button class="btn btn-danger" onclick="toggleStatus()">Suspender acceso</button>';
+ if(h.status==="suspendido") acts+='<button class="btn btn-teal" onclick="toggleStatus()">Activar acceso</button>';
+ acts+='<button class="btn" onclick="switchTab(\'tarifas\')">Configurar tarifas</button><button class="btn" onclick="downloadReport()">Descargar reporte</button>';
+ document.getElementById("dActions").innerHTML=acts;
+ document.getElementById("dStats").innerHTML=
+  stat("Conductores",h.drivers,h.coords+" coordinadores")+stat("Servicios del mes",h.services.toLocaleString("es-MX"),"Completados")+stat("Ticket promedio",money(h.ticket),h.example?"De ejemplo":"De ejemplo en esta demo")+stat("Ingreso 3%",money(ingreso(h)),"Para la plataforma");
+ document.getElementById("dCalc").innerHTML="<b>La cuenta, a la vista:</b> "+h.services.toLocaleString("es-MX")+" servicios × "+money(h.ticket)+" de ticket promedio = <b>"+money(h.services*h.ticket)+"</b> de movimiento del hotel → 3% por servicio completado = <b>"+money(ingreso(h))+"</b> para la plataforma.";
+ document.getElementById("p-resumen").innerHTML='<p class="note">Estado actual: <strong style="color:#fff">'+statusLabel(h.status)+'</strong>. '+(h.status==="suspendido"?"Con el acceso suspendido, este hotel no recibe asignaciones nuevas hasta que la administración central lo reactive.":h.status==="pendiente"?"Este hotel todavía no opera: al autorizarlo, su raíz queda activa con sus conductores y coordinadores propios.":"Este hotel opera con normalidad bajo su propia raíz.")+'</p><p class="note">Cada hotel conserva su operación separada. El panel central solo supervisa, autoriza, configura tarifas y controla el acceso.</p>';
+ document.getElementById("p-conductores").innerHTML=tbl(["Unidad","Tipo","Estado"],h.driversList)+(h.example?'<p class="note">Datos de ejemplo.</p>':'<p class="note">Vista de demo con unidades del piloto.</p>');
+ document.getElementById("p-coordinadores").innerHTML=tbl(["Coordinación","Horario"],h.coordsList);
+ document.getElementById("p-reservaciones").innerHTML=tbl(["Destino","Vehículo","Estado"],h.reservas);
+ var max=Math.max.apply(null,h.weeks.concat([1]));
+ document.getElementById("p-reportes").innerHTML='<p class="note" style="margin-bottom:26px">Servicios por semana de este mes'+(h.example?" (datos de ejemplo)":"")+'</p><div class="bars">'+h.weeks.map(function(w,i){return '<div class="bar" style="height:'+Math.max(12,w/max*100)+'%"><span>'+w+'</span><label>Sem '+(i+1)+'</label></div>'}).join("")+'</div><div style="height:30px"></div><p class="note">Total del mes: '+h.services+' servicios · Ingreso 3%: '+money(ingreso(h))+'</p>';
+ renderTarifas("");
+}
+function stat(l,v,s){return '<div class="stat"><small>'+l+'</small><strong>'+v+'</strong><span>'+s+'</span></div>'}
+function tbl(head,rows){return '<div style="overflow-x:auto"><table><thead><tr>'+head.map(function(x){return "<th>"+x+"</th>"}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return "<tr>"+r.map(function(c,i){return i===r.length-1&&head.length>2?'<td><span class="tag">'+c+'</span></td>':"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></div>'}
+function renderTarifas(q){
+ var h=hotel();
+ var rows=h.tarifas.map(function(t,i){return {t:t,i:i}}).filter(function(x){return x.t[0].toLowerCase().indexOf(q.toLowerCase())>-1});
+ document.getElementById("p-tarifas").innerHTML='<p class="note">'+h.tarifaNota+' Edita cualquier precio y guarda: el cambio queda aplicado en esta demo.</p><p><input type="search" placeholder="Buscar destino…" value="'+q.replace(/"/g,"&quot;")+'" oninput="renderTarifas(this.value)"></p><div style="overflow-x:auto"><table><thead><tr><th>Destino</th><th>Sedán (MXN)</th><th>SUV (MXN)</th><th>Nota</th></tr></thead><tbody>'+
+ rows.map(function(x){return '<tr><td>'+x.t[0]+'</td><td><input type="number" min="0" step="10" value="'+x.t[1]+'" data-i="'+x.i+'" data-k="0"></td><td><input type="number" min="0" step="10" value="'+x.t[2]+'" data-i="'+x.i+'" data-k="1"></td><td>'+(x.t[3]||"—")+'</td></tr>'}).join("")+
+ '</tbody></table></div><p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold" onclick="saveTarifas()">Guardar tarifas</button><button class="btn" onclick="resetTarifas()">Restablecer tarifas</button></p>';
+}
+function saveTarifas(){var h=hotel();document.querySelectorAll("#p-tarifas input[type=number]").forEach(function(inp){h.tarifas[+inp.dataset.i][+inp.dataset.k+1]=Math.max(0,+inp.value||0)});toast("Tarifas de "+h.name+" guardadas en esta demo.");}
+function resetTarifas(){var h=hotel();h.tarifas=JSON.parse(JSON.stringify(h.id==="crp"?TARIFAS_CRP:TARIFAS_EJ));renderTarifas("");toast("Tarifas restablecidas.");}
+function selectHotel(id){current=id;renderList();renderDetail();}
+function toggleStatus(){var h=hotel();h.status=h.status==="activo"?"suspendido":"activo";renderKPIs();renderList();renderDetail();toast(h.status==="activo"?h.name+" volvió a tener acceso activo.":h.name+" quedó suspendido. No recibirá asignaciones nuevas.");}
+function authorize(){var h=hotel();h.status="activo";renderKPIs();renderList();renderDetail();toast(h.name+" autorizado. Su raíz ya está activa en la red.");}
+function switchTab(name){document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab===name)});document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="p-"+name)});}
+document.getElementById("tabs").addEventListener("click",function(e){if(e.target.dataset.tab)switchTab(e.target.dataset.tab)});
+function downloadReport(){var h=hotel();var csv="Hotel,Conductores,Servicios del mes,Ticket promedio,Movimiento,Ingreso plataforma 3%\n"+[h.name,h.drivers,h.services,h.ticket,h.services*h.ticket,Math.round(ingreso(h))].join(",")+"\n";var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="reporte-"+h.id+"-demo.csv";a.click();URL.revokeObjectURL(a.href);toast("Reporte de "+h.name+" descargado.");}
+var toastTimer;function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3400);}
+renderKPIs();renderList();renderDetail();
+</script>
+</body>
+</html>
